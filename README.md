@@ -6,7 +6,7 @@ Kernel Script is an overlay of XDP(eXpress Data Path),which is a high performanc
 
 1. Language Server Protocol(LSP):
 - Handles the logic(diagnostics,completion)
-- Can be implemented in any language.
+- Can be implemented in any language. I implement it in C++17
 - Listens for requests from the editor & provides answers.
 
 
