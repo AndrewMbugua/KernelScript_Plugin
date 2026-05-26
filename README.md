@@ -16,16 +16,6 @@ Key features to implement:
 - ``textDocument/completion``: Provides IntelliSense/autocompletion.
 
 
-
-
-
-
-
-
-
-
-
-
 ### 2. Light weight client extension that connects it to VS code:
 - This is a small TS/JS extension that tells VScode, "when user opens a .ks file,language the language server".
 
@@ -33,3 +23,8 @@ Key features to implement:
 
 
 ``kernel-script-language/`` - THIS IS THE SERVER CLIENT IN TYPESCRIPT.
+
+
+- VS code extension(client) -> send JSON-RPC request to C++ processes
+- C++ server -> parses the JSON from ``stdin`` & writes a JSON-RPC response back to client.
+
