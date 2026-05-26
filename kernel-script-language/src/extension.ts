@@ -31,7 +31,7 @@ let clientOptions: LanguageClientOptions = {
 	}]
 };
 
-let client = new LanguageClient(
+client = new LanguageClient(
 	'kernel Script Language Server',
 	'Kernel Script LSP',
 	serverOptions,
