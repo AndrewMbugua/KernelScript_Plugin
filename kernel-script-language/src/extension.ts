@@ -10,6 +10,7 @@ import {
 	LanguageClient,
 } from 'vscode-languageclient/node';
 
+let client: LanguageClient;
 
 
 // This method is called when your extension is activated
@@ -18,7 +19,6 @@ export function activate(context: vscode.ExtensionContext) {
 
 // Location for the kernel script language server
 let serverOptions: ServerOptions = {
-
 	command: "kernel-script-language-server/kernel_script_lsp",
 	args: [],
 	transport: TransportKind.stdio
@@ -32,7 +32,7 @@ let clientOptions: LanguageClientOptions = {
 };
 
 let client = new LanguageClient(
-	'kernelScript',
+	'kernel Script Language Server',
 	'Kernel Script LSP',
 	serverOptions,
 	clientOptions
