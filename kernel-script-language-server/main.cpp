@@ -1,3 +1,4 @@
+// LSP server
 
 #include "json.hpp"
 #include <iostream>
