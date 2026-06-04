@@ -6,6 +6,15 @@
 using json = nlohmann::json;
 using namespace std;
 
+
+// Basic parser for LSP headers
+int read_content_length() {
+
+
+
+}
+
+
 // Loop listens & reads the headers & JSON body
 void run_server() {
     string line;
