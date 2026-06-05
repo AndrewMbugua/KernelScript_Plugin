@@ -7,29 +7,45 @@ using json = nlohmann::json;
 using namespace std;
 
 
-// Basic parser for LSP headers
-int read_content_length() {
+/* Basic parser for LSP headers
 
-
-
-}
-
-
+1. Read Content Length header
+2. Read the JSON body
+3. Deserialize the JSON with nlohmann::json
+4. Dispach to handler e.g textDocument/didOpen
+5. Serialize response & write to std::cout
+*/
 // Loop listens & reads the headers & JSON body
-void run_server() {
+
+int read_content_length() {
     string line;
+    int length = 0;
+
     while (std::getline(std::cin, line)) {
-        // 1. Read Content Length header
-        // 2. Read the JSON body
-        // 3. Deserialize the JSON with nlohmann::json
-        // 4. Dispach to handler e.g textDocument/didOpen
-        // 5. Serialize response & write to std::cout
+        // strip trailing \r
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
+        // An empty line marks the end of the headers
+        if (line.empty()) {
+            break;
+        }
+        if (line.rfind("Content-Length: ", 0) == 0) {
+            length = std::stoi(line.substr(16));
+        }
+
     }
 
 }
 
+// Loop listens & reads the headers & JSON body
+void run_server() {}
+
 int main() {
 
+    string name= "line here";
+
+    cout<<name.rfind("li");
 
 
 
