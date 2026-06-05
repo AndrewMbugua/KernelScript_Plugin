@@ -36,6 +36,7 @@ int read_content_length() {
 
     }
 
+    return length;
 }
 
 // Loop listens & reads the headers & JSON body
