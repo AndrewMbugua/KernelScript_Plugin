@@ -54,12 +54,47 @@ void send_response(const string &json_payload) {
 
 int main() {
 
+
     // Prevents C++ from syncing with C standard streams for raw speed
     std::ios_base::sync_with_stdio(false);
 
     // direct stderr logs to a local file
     // writing to stdout will corrupt the LSP communication channel
     std::freopen("lsp_debug.log", "w", stderr);
+
+    while (true) {
+        int content_length = read_content_length();
+        if (content_length <= 0) {
+            continue;
+        }
+
+        // read the exact payload bytes
+        string body(content_length, '\0');
+        cin.read(&body[0], content_length);
+
+        auto json_msg = nlohmann::json::parse(body);
+
+        // Mock response to "initialize" request
+        // body.find("\"method\":\"Initialize\"") != string::npos -> npos = -1
+        if (body.find("\"method\":\"Initialize\"") != string::npos) {
+            string response = R"({
+                "jsonrpc": "2.0",
+                "id": 1,
+                "result": {
+                    "capabilities": {
+                        "textDocumentSync": 1,
+                        "completionProvider": {
+                            "resolveProvider": false,
+                            "triggerCharacters": [".", "->"]
+                        }
+                    }
+                }
+            })";
+            send_response(response);
+        }
+    }
+
+
 
 
 }
