@@ -1,6 +1,7 @@
 // The module 'vscode' contains the VS Code extensibility API
 // Import the module and reference it with the alias vscode in your code below
 import { ClientRequest } from 'http';
+import * as path from 'path';
 import * as vscode from 'vscode';
 
 import {
@@ -8,6 +9,7 @@ import {
 	TransportKind,
 	LanguageClientOptions,
 	LanguageClient,
+
 } from 'vscode-languageclient/node';
 
 let client: LanguageClient;
@@ -17,9 +19,17 @@ let client: LanguageClient;
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
 
+const serverExecutable = path.resolve(
+	context.extensionPath,
+	'..',
+	'kernel-script-language-server',
+	'kernel_script_lsp'
+);
+
+
 // Location for the kernel script language server
 let serverOptions: ServerOptions = {
-	command: "kernel-script-language-server/kernel_script_lsp",
+	command: serverExecutable,
 	args: [],
 	transport: TransportKind.stdio
 };
