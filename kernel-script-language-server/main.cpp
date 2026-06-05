@@ -60,7 +60,7 @@ int main() {
 
     // direct stderr logs to a local file
     // writing to stdout will corrupt the LSP communication channel
-    std::freopen("lsp_debug.log", "w", stderr);
+    //std::freopen("lsp_debug.log", "w", stderr);
 
     while (true) {
         int content_length = read_content_length();
