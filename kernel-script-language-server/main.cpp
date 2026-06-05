@@ -1,12 +1,5 @@
 // Language Server Protocol(LSP) server
 
-#include "json.hpp"
-#include <iostream>
-
-using json = nlohmann::json;
-using namespace std;
-
-
 /* Basic parser for LSP headers
 
 1. Read Content Length header
@@ -15,12 +8,24 @@ using namespace std;
 4. Dispach to handler e.g textDocument/didOpen
 5. Serialize response & write to std::cout
 */
+
+#include "json.hpp"
+#include <iostream>
+
+using namespace std;
+using json = nlohmann::json;
+
+// To store the contents of the open documents, KEY=file URL, VALUE=file content
+std::unordered_map<string, string> document;
+
+
 // Loop listens & reads the headers & JSON body
 
 int read_content_length() {
     string line;
     int length = 0;
 
+    // Loop listens & reads the headers & JSON body
     while (std::getline(std::cin, line)) {
         // strip trailing \r
         if (!line.empty() && line.back() == '\r') {
@@ -38,10 +43,6 @@ int read_content_length() {
     return length;
 }
 
-// Loop listens & reads the headers & JSON body
-void run_server() {}
-
-
 // LSP requires exactly Content-Length followed by \r\n\r\n and the payload
 void send_response(const string &json_payload) {
 
@@ -53,7 +54,6 @@ void send_response(const string &json_payload) {
 
 
 int main() {
-
 
     // Prevents C++ from syncing with C standard streams for raw speed
     std::ios_base::sync_with_stdio(false);
@@ -92,7 +92,15 @@ int main() {
             })";
             send_response(response);
         }
+
+
+
     }
+
+
+
+
+
 
 
 
