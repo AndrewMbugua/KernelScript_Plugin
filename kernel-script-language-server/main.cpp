@@ -60,7 +60,7 @@ int main() {
 
     // direct stderr logs to a local file
     // writing to stdout will corrupt the LSP communication channel
-    //std::freopen("lsp_debug.log", "w", stderr);
+    std::freopen("lsp_debug.log", "w", stderr);
 
     while (true) {
         int content_length = read_content_length();
@@ -97,3 +97,22 @@ int main() {
 
 
 }
+
+
+
+
+
+
+
+
+
+
+/*
+
+    ** 12noon - 7pm - 7hrs **
+1. Kernel Script - 2hrs
+2. System programming in C++ - 3hrs
+3. Calls(Mr Mwariri,Kevo) - 1hr
+4. Organize projects(terminal_snake_game,Spades game,CLI time tracker) - 1hr
+
+ */
