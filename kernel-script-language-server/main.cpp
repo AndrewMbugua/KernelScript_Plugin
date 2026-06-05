@@ -1,4 +1,4 @@
-// LSP server
+// Language Server Protocol(LSP) server
 
 #include "json.hpp"
 #include <iostream>
@@ -30,25 +30,36 @@ int read_content_length() {
         if (line.empty()) {
             break;
         }
+        // Recheck this line
         if (line.rfind("Content-Length: ", 0) == 0) {
             length = std::stoi(line.substr(16));
         }
-
     }
-
     return length;
 }
 
 // Loop listens & reads the headers & JSON body
 void run_server() {}
 
+
+// LSP requires exactly Content-Length followed by \r\n\r\n and the payload
+void send_response(const string &json_payload) {
+
+    cout<<"Content-Length: " << json_payload.length()<<"\r\n\r\n"
+        <<json_payload <<std::flush;
+
+}
+
+
+
 int main() {
 
-    const string name= "line here";
+    // Prevents C++ from syncing with C standard streams for raw speed
+    std::ios_base::sync_with_stdio(false);
 
-    cout<<name.rfind("li");
-
-
+    // direct stderr logs to a local file
+    // writing to stdout will corrupt the LSP communication channel
+    std::freopen("lsp_debug.log", "w", stderr);
 
 
 }
