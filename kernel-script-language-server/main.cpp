@@ -74,7 +74,9 @@ int main() {
         try {
             json msg = json::parse(body);
 
-            
+            // Handle initialization
+            if ()
+
 
         }
 
