@@ -5,7 +5,7 @@
 1. Read Content Length header
 2. Read the JSON body
 3. Deserialize the JSON with nlohmann::json
-4. Dispach to handler e.g textDocument/didOpen
+4. Dispatch to handler e.g textDocument/didOpen
 5. Serialize response & write to std::cout
 */
 
@@ -52,7 +52,6 @@ void send_response(const string &json_payload) {
 }
 
 
-
 int main() {
 
     // Prevents C++ from syncing with C standard streams for raw speed
@@ -84,7 +83,11 @@ int main() {
                 };
                 send_response(response.dump());
             }
-            else if () {
+
+            else if (msg["method"] == "textDocument/didOpen") {
+                string uri = msg["params"]["textDocument"]["uri"];
+                string text = msg["params"]["textDocument"]["text"];
+                documents[uri] = text;
 
             }
 
@@ -117,6 +120,8 @@ int main() {
 
 
     }
+
+
 
     /*while (true) {
 
