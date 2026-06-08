@@ -16,7 +16,7 @@ using namespace std;
 using json = nlohmann::json;
 
 // To store the contents of the open documents, KEY=file URL, VALUE=file content
-std::unordered_map<string, string> document;
+std::unordered_map<string, string> documents;
 
 
 // Loop listens & reads the headers & JSON body
@@ -68,7 +68,7 @@ int main() {
             continue;
         }
 
-        // read the exact payload bytes
+        // Read the exact payload bytes
         string body(content_length, '\0');
         cin.read(&body[0], content_length);
 
