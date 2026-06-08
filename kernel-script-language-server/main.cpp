@@ -67,10 +67,28 @@ int main() {
         if (content_length <= 0) {
             continue;
         }
-
         // Read the exact payload bytes
         string body(content_length, '\0');
         cin.read(&body[0], content_length);
+
+        try {
+            json msg = json::parse(body);
+
+            
+
+        }
+
+
+
+
+
+
+
+
+
+    }
+
+    /*while (true) {
 
         auto json_msg = nlohmann::json::parse(body);
 
@@ -93,9 +111,7 @@ int main() {
             send_response(response);
         }
 
-
-
-    }
+    }*/
 
 
 
