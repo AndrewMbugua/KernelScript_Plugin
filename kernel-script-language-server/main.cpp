@@ -84,10 +84,13 @@ int main() {
                 send_response(response.dump());
             }
 
+            // Handle opened file
             else if (msg["method"] == "textDocument/didOpen") {
                 string uri = msg["params"]["textDocument"]["uri"];
                 string text = msg["params"]["textDocument"]["text"];
                 documents[uri] = text;
+
+                
 
             }
 
