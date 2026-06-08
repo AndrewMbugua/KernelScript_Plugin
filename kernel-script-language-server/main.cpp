@@ -58,9 +58,6 @@ int main() {
     // Prevents C++ from syncing with C standard streams for raw speed
     std::ios_base::sync_with_stdio(false);
 
-    // direct stderr logs to a local file
-    // writing to stdout will corrupt the LSP communication channel
-    std::freopen("lsp_debug.log", "w", stderr);
 
     while (true) {
         int content_length = read_content_length();
@@ -69,14 +66,45 @@ int main() {
         }
         // Read the exact payload bytes
         string body(content_length, '\0');
-        cin.read(&body[0], content_length);
+        std::cin.read(&body[0], content_length);
 
         try {
             json msg = json::parse(body);
 
             // Handle initialization
-            if ()
+            if (msg["method"] == "initialize") {
+                json response = {
+                    {"jsonrpc", "2.0"},
+                    {"id", msg["id"]},
+                    {"result", {
+                    {"capabilities", {
+                    "textDocumentSync", 1},
+                    }}
+                    }
+                };
+                send_response(response.dump());
+            }
+            else if () {
 
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        } catch (std::exception &e) {
+            // direct stderr logs to a local file
+            // writing to stdout will corrupt the LSP communication channel
+            std::freopen("lsp_debug.log", "w", stderr);
 
         }
 
