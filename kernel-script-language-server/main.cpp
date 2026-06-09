@@ -68,7 +68,7 @@ int main() {
         std::cin.read(&body[0], content_length);
 
         try {
-            json msg = json::parse(body);
+            json msg = nlohmann::json::parse(body);
 
             // Handle initialization
             if (msg["method"] == "initialize") {
@@ -117,42 +117,9 @@ int main() {
             std::freopen("lsp_debug.log", "w", stderr);
         }
 
-
-
-
-
-
-
-
-
     }
 
 
-
-    /*while (true) {
-
-        auto json_msg = nlohmann::json::parse(body);
-
-        // Mock response to "initialize" request
-        // body.find("\"method\":\"Initialize\"") != string::npos -> npos = -1
-        if (body.find("\"method\":\"Initialize\"") != string::npos) {
-            string response = R"({
-                "jsonrpc": "2.0",
-                "id": 1,
-                "result": {
-                    "capabilities": {
-                        "textDocumentSync": 1,
-                        "completionProvider": {
-                            "resolveProvider": false,
-                            "triggerCharacters": [".", "->"]
-                        }
-                    }
-                }
-            })";
-            send_response(response);
-        }
-
-    }*/
 
 
 
@@ -174,10 +141,14 @@ int main() {
 
 /*
 
-    ** 12noon - 7pm - 7hrs **
+    ** 12noon - 5pm(5hrs) **
 1. Kernel Script - 2hrs
-2. System programming in C++ - 3hrs
-3. Calls(Mr Mwariri,Kevo) - 1hr
-4. Organize projects(terminal_snake_game,Spades game,CLI time tracker) - 1hr
+2. eBPF & XDP - 2hrs
+3. Calls(Mr Mwariri,Mwaura) - 1hr
+
+    ** 7pm - 10pm(3hrs) **
+1. Algorithms & data structures in C - 2hrs
+2. Organize projects(terminal_snake_game,Spades game,CLI time tracker) - 1hr
+
 
  */
