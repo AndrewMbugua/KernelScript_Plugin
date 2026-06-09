@@ -96,6 +96,10 @@ int main() {
 
             // Handles file changes(when user is typing)
             else if (msg["method"] == "textDocument/didChange") {
+                string uri = msg["params"]["textDocument"]["uri"];
+                // Because we set textDocumentSync to 1, VS code sends the whole file text
+                string text = msg["params"]["contentChanges"][0]["text"];
+                documents[uri] = text;
 
             }
 
