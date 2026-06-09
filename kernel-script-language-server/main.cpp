@@ -101,7 +101,7 @@ int main() {
                 string text = msg["params"]["contentChanges"][0]["text"];
                 documents[uri] = text;
 
-                // Kernel Scrip parser here
+                // Kernel Script parser here
 
             }
 
