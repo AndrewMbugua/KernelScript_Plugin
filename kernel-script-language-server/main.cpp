@@ -90,7 +90,9 @@ int main() {
                 string text = msg["params"]["textDocument"]["text"];
                 documents[uri] = text;
 
-                
+                // Log to debug file
+                fprintf(stderr, "Opened file: %s\n", uri.c_str());
+
 
             }
 
