@@ -92,7 +92,10 @@ int main() {
 
                 // Log to debug file
                 fprintf(stderr, "Opened file: %s\n", uri.c_str());
+            }
 
+            // Handles file changes(when user is typing)
+            else if (msg["method"] == "textDocument/didChange") {
 
             }
 
