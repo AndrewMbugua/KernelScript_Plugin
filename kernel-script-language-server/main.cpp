@@ -120,4 +120,35 @@ int main() {
     }
 
 
+
+
+
+
+
+
+
+
 }
+
+
+
+
+
+
+
+
+
+
+/*
+
+    ** 12noon - 5pm(5hrs) **
+1. Kernel Script - 2hrs
+2. eBPF & XDP - 2hrs
+3. Calls(Mr Mwariri,Mwaura) - 1hr
+
+    ** 7pm - 10pm(3hrs) **
+1. Algorithms & data structures in C - 2hrs
+2. Organize projects(terminal_snake_game,Spades game,CLI time tracker) - 1hr
+
+
+ */
