@@ -101,26 +101,20 @@ int main() {
                 string text = msg["params"]["contentChanges"][0]["text"];
                 documents[uri] = text;
 
+                // Kernel Scrip parser here
+
             }
 
+            // Handle file closed
+            else if (msg["method"] == "textDocument/didClose") {
+                string uri = msg["params"]["textDocument"]["uri"];
+                documents.erase(uri); // free up memory
+            }
 
-
-
-
-
-
-
-
-
-
-
-
-
-        } catch (std::exception &e) {
+        } catch (exception &e) {
             // direct stderr logs to a local file
             // writing to stdout will corrupt the LSP communication channel
             std::freopen("lsp_debug.log", "w", stderr);
-
         }
 
 
