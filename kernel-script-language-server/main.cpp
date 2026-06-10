@@ -81,6 +81,8 @@ void validate_document(string &uri, string &text) {
     string line;
     int line_num = 0;
 
+    // Simple parser
+
 }
 
 
