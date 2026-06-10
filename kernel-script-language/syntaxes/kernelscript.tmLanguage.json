@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Kernel Script",
+  "patterns": [
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#comments"
+    }
+  ],
+
+  "repository": {
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.kernelscript",
+          "match": "\\b(if|else|while|return|fn|var|print|syscall|struct|enum|try|for)\\b"
+        },
+        {
+          "name": "storage.type.kernelscript",
+          "match": "\\b(int|string|void|bool|kernel_ptr|u..|i..)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.kernelscript",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.kernelscript",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "comments": {
+      "name": "comment.line.double-slash.kernelscript",
+      "match": "//.*$"
+    }
+  },
+  "scopeName": "source.ks"
+}

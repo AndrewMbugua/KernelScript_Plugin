@@ -11,13 +11,22 @@
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
+
   "contributes": {
     "languages": [
       {
         "id": "kernelscript",
+        "aliases": ["Kernel Script", "kernelscript"],
         "extensions": [
           ".ks",
           ".kh"
+        ],
+        "grammers":[
+          {
+            "language": "kernelscript",
+            "scopeName": "source.ks",
+            "path": "./syntaxes/kernelscript.tmLanguage.json"
+          }
         ],
         "configuration": "./language-configuration.json"
       }
