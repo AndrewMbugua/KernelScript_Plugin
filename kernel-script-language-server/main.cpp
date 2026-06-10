@@ -82,6 +82,9 @@ void validate_document(string &uri, string &text) {
     int line_num = 0;
 
     // Simple parser
+    while (std::getline(stream, line)) {
+
+    }
 
 }
 
