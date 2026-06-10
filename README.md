@@ -1,4 +1,4 @@
-## Creating a VS code plugin for the Kernel Script language
+## A VS-code plugin for the Kernel Script language
 
 This is a plugin extension for the domain specific language - kernel script that unifies eBPF,userspace & kernelspace development in a single codebase.
 
