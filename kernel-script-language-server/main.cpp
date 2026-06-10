@@ -1,7 +1,6 @@
 /// Language Server Protocol(LSP) server
 
 /* Basic parser for LSP headers
-
 1. Read Content Length header
 2. Read the JSON body
 3. Deserialize the JSON with nlohmann::json
@@ -9,11 +8,8 @@
 5. Serialize response & write to std::cout
 */
 
-#include "json.hpp"
-#include <iostream>
+#include "kernel_script_header.h"
 
-using namespace std;
-using json = nlohmann::json;
 
 // To store the contents of the open documents, KEY=file URL, VALUE=file content
 std::unordered_map<string, string> documents;
@@ -187,3 +183,26 @@ int main() {
 
 
 }
+
+
+
+
+
+
+
+
+
+
+/*
+
+    ** 12noon - 5pm(5hrs) **
+1. Kernel Script - 2hrs
+2. eBPF & XDP - 2hrs
+3. Calls(Mr Mwariri,Emmanuel) - 1hr
+
+    ** 7pm - 10pm(3hrs) **
+1. Algorithms & data structures in C - 2hrs
+2. Organize projects(terminal_snake_game,Spades game,CLI time tracker) - 1hr
+
+
+ */
