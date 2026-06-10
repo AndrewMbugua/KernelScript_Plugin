@@ -83,7 +83,7 @@ void validate_document(string &uri, string &text) {
 
     // Simple parser
     while (std::getline(stream, line)) {
-
+        // Example rule: Kernel Script doesnt have kprint but has print()
     }
 
 }
