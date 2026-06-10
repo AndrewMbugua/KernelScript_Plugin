@@ -100,6 +100,18 @@ void validate_document(string &uri, const string &text) {
         line_num++;
     }
 
+    // Build the JSON-RPC notification
+    json notification = {
+        {"jsonrpc", "2.0"},
+        {"method", "textDocument/publishDiagnostics"},
+        {"params", {
+                {"uri", uri},
+                {"diagnostics", diagnostics}
+        }}
+    };
+
+    send_response(notification.dump());
+
 }
 
 
