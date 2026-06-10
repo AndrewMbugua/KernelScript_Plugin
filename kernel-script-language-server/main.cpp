@@ -74,7 +74,7 @@ void send_diagnostics(string &uri, string &error_message, int line, int characte
 }
 
 /// void validate_document(string &uri, string &text){}
-void validate_document(string &uri, string &text) {
+void validate_document(string &uri, const string &text) {
     nlohmann::json diagnostics = nlohmann::json::array();
 
     std::istringstream stream(text);
@@ -84,8 +84,20 @@ void validate_document(string &uri, string &text) {
     // Simple parser
     while (std::getline(stream, line)) {
         // Example rule: Kernel Script doesn't have kprint but has print()
-
-
+        size_t pos = line.find("print");
+        if (pos != string::npos) {
+            diagnostics.push_back({
+                  {"range", {
+                      // LSP uses 0-indexed lines and characters
+                      {"start", {{"line", line_num}, {"character", pos}}},
+                      {"end", {{"line", line_num}, {"character", pos + 6}}}
+                  }},
+                  {"severity", 1}, // 1 = Error, 2 = Warning, 3 = Info
+                  {"message", "Security Error: Use 'kprint' instead of 'printf' in kernel space."},
+                  {"source", "ks-compiler"}
+              });
+        }
+        line_num++;
     }
 
 }
