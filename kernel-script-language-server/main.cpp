@@ -73,7 +73,7 @@ void send_diagnostics(string &uri, string &error_message, int line, int characte
     send_response(notification.dump());
 }
 
-/// void validate_document(string &uri, string &text){}
+/// void validate_document(string &uri, const string &text){}
 void validate_document(string &uri, const string &text) {
     nlohmann::json diagnostics = nlohmann::json::array();
 
