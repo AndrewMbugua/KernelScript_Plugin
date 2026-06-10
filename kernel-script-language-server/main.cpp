@@ -50,7 +50,7 @@ void send_response(const string &json_payload) {
 
 /// send_diagnostics(string &uri, string &error_message, int line, int character){}
 void send_diagnostics(string &uri, string &error_message, int line, int character) {
-    nlohmann::json notification = {
+    const nlohmann::json notification = {
         {"jsonrpc", "2.0"},
         {"method", "textDocument/publishDiagnostics"},
         {"params", {
@@ -97,7 +97,7 @@ void validate_document(string &uri, const string &text) {
     }
 
     // Build the JSON-RPC notification
-    json notification = {
+    nlohmann::json notification = {
         {"jsonrpc", "2.0"},
         {"method", "textDocument/publishDiagnostics"},
         {"params", {
@@ -127,7 +127,7 @@ int main() {
         std::cin.read(&body[0], content_length);
 
         try {
-            json msg = nlohmann::json::parse(body);
+           nlohmann::json msg = nlohmann::json::parse(body);
 
             // Handle initialization
             if (msg["method"] == "initialize") {
