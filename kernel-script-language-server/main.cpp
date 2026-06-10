@@ -1,4 +1,4 @@
-// Language Server Protocol(LSP) server
+/// Language Server Protocol(LSP) server
 
 /* Basic parser for LSP headers
 
@@ -19,8 +19,9 @@ using json = nlohmann::json;
 std::unordered_map<string, string> documents;
 
 
-// Loop listens & reads the headers & JSON body
-
+/*
+ read_content_length(){}
+ */
 int read_content_length() {
     string line;
     int length = 0;
@@ -43,13 +44,40 @@ int read_content_length() {
     return length;
 }
 
-// LSP requires exactly Content-Length followed by \r\n\r\n and the payload
+/// LSP requires exactly Content-Length followed by \r\n\r\n and the payload
 void send_response(const string &json_payload) {
 
     cout<<"Content-Length: " << json_payload.length()<<"\r\n\r\n"
         <<json_payload <<std::flush;
 
 }
+
+
+/// send_diagnostics(string &uri, string &error_message, int line, int character){}
+void send_diagnostics(string &uri, string &error_message, int line, int character) {
+    nlohmann::json notification = {
+        {"jsonrpc", "2.0"},
+        {"method", "textDocument/publishDiagnostics"},
+        {"params", {
+                {"uri", uri},
+                {"diagnostics", {{
+                    {"range", {
+                        {"start", {{"line", line}, {"character", character}}},
+                        {"end", {{"line", line}, {"character", character + 5}}} // Highlight length
+                    }},
+                    {"severity", 1}, // 1 = Error, 2 = Warning
+                    {"message", error_message},
+                    {"source", "Kernel Script"}
+                }}}
+        }}
+    };
+    send_response(notification.dump());
+}
+
+
+
+
+
 
 
 int main() {
@@ -144,7 +172,7 @@ int main() {
     ** 12noon - 5pm(5hrs) **
 1. Kernel Script - 2hrs
 2. eBPF & XDP - 2hrs
-3. Calls(Mr Mwariri,Mwaura) - 1hr
+3. Calls(Mr Mwariri,Emmanuel) - 1hr
 
     ** 7pm - 10pm(3hrs) **
 1. Algorithms & data structures in C - 2hrs
