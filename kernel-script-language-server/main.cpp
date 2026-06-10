@@ -168,6 +168,8 @@ int main() {
                 const string text = msg["params"]["contentChanges"][0]["text"];
                 documents[uri] = text;
 
+                validate_document(uri,text);
+
                 // Kernel Script parser here
 
             }
