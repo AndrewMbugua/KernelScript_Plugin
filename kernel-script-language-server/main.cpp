@@ -81,7 +81,7 @@ void validate_document(string &uri, const string &text) {
     string line;
     int line_num = 0;
 
-    // Simple parser
+    // Simple parser for "print" keyword
     while (std::getline(stream, line)) {
         // Example rule: Kernel Script doesn't have kprint but has print()
         size_t pos = line.find("print");
@@ -155,6 +155,8 @@ int main() {
                 string text = msg["params"]["textDocument"]["text"];
                 documents[uri] = text;
 
+                validate_document(uri,text); // Trigger on Open
+
                 // Log to debug file
                 fprintf(stderr, "Opened file: %s\n", uri.c_str());
             }
@@ -163,7 +165,7 @@ int main() {
             else if (msg["method"] == "textDocument/didChange") {
                 string uri = msg["params"]["textDocument"]["uri"];
                 // Because we set textDocumentSync to 1, VS code sends the whole file text
-                string text = msg["params"]["contentChanges"][0]["text"];
+                const string text = msg["params"]["contentChanges"][0]["text"];
                 documents[uri] = text;
 
                 // Kernel Script parser here
