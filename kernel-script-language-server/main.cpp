@@ -77,6 +77,9 @@ void send_diagnostics(string &uri, string &error_message, int line, int characte
 void validate_document(string &uri, string &text) {
     nlohmann::json diagnostics = nlohmann::json::array();
 
+    std::istringstream stream(text);
+    string line;
+    int line_num = 0;
 
 }
 
