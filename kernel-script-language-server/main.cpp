@@ -52,7 +52,6 @@ void send_response(const string &json_payload) {
 
 }
 
-
 /// send_diagnostics(string &uri, string &error_message, int line, int character){}
 void send_diagnostics(string &uri, string &error_message, int line, int character) {
     nlohmann::json notification = {
@@ -73,9 +72,6 @@ void send_diagnostics(string &uri, string &error_message, int line, int characte
     };
     send_response(notification.dump());
 }
-
-
-
 
 
 
