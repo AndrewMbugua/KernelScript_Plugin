@@ -170,8 +170,6 @@ int main() {
 
                 validate_document(uri,text);
 
-                // Kernel Script parser here
-
             }
 
             // Handle file closed
