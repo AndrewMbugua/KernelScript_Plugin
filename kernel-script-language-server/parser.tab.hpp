@@ -35,8 +35,8 @@
    especially those whose name start with YY_ or yy_.  They are
    private implementation details that can be changed or removed.  */
 
-#ifndef YY_YY_PARSER_TAB_H_INCLUDED
-# define YY_YY_PARSER_TAB_H_INCLUDED
+#ifndef YY_YY_HOME_ANDREW_DOCUMENTS_KERNELSCRIPT_PLUGIN_KERNEL_SCRIPT_LANGUAGE_SERVER_PARSER_TAB_HPP_INCLUDED
+# define YY_YY_HOME_ANDREW_DOCUMENTS_KERNELSCRIPT_PLUGIN_KERNEL_SCRIPT_LANGUAGE_SERVER_PARSER_TAB_HPP_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
 # define YYDEBUG 0
@@ -80,7 +80,8 @@ extern int yydebug;
     ARROW = 281,                   /* ARROW  */
     DOTDOT = 282,                  /* DOTDOT  */
     EQ = 283,                      /* EQ  */
-    NE = 284                       /* NE  */
+    NE = 284,                      /* NE  */
+    LOWER_THAN_ELSE = 285          /* LOWER_THAN_ELSE  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -89,12 +90,12 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 24 "parser.y"
+#line 24 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/parser.y"
 
     char* str_val;
     int int_val;
 
-#line 98 "parser.tab.h"
+#line 99 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/parser.tab.hpp"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -109,4 +110,4 @@ extern YYSTYPE yylval;
 int yyparse (void);
 
 
-#endif /* !YY_YY_PARSER_TAB_H_INCLUDED  */
+#endif /* !YY_YY_HOME_ANDREW_DOCUMENTS_KERNELSCRIPT_PLUGIN_KERNEL_SCRIPT_LANGUAGE_SERVER_PARSER_TAB_HPP_INCLUDED  */

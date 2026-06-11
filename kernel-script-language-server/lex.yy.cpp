@@ -1,5 +1,6 @@
+#line 2 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lex.yy.cpp"
 
-#line 3 "lex.yy.c"
+#line 4 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lex.yy.cpp"
 
 #define  YY_INT_ALIGNED short int
 
@@ -529,15 +530,15 @@ int yy_flex_debug = 0;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "lexer.l"
-#line 4 "lexer.l"
+#line 1 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
+#line 4 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 #include <string.h>
-#include "parser.tab.h"
+#include "parser.tab.hpp"
 
 void count_column(void);
 int column = 1;
-#line 540 "lex.yy.c"
-#line 541 "lex.yy.c"
+#line 541 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lex.yy.cpp"
+#line 542 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -754,10 +755,10 @@ YY_DECL
 		}
 
 	{
-#line 11 "lexer.l"
+#line 11 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 
 
-#line 761 "lex.yy.c"
+#line 762 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lex.yy.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -826,167 +827,167 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 13 "lexer.l"
+#line 13 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { /* Ignore single-line comments */ }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 15 "lexer.l"
+#line 15 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return IMPORT; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 16 "lexer.l"
+#line 16 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return FROM; }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 17 "lexer.l"
+#line 17 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return INCLUDE; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 18 "lexer.l"
+#line 18 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return CONFIG; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 19 "lexer.l"
+#line 19 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return STRUCT; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 20 "lexer.l"
+#line 20 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return ENUM; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 21 "lexer.l"
+#line 21 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return FN; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 22 "lexer.l"
+#line 22 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return VAR; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 23 "lexer.l"
+#line 23 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return PIN; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 24 "lexer.l"
+#line 24 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return IF; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 25 "lexer.l"
+#line 25 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return ELSE; }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 26 "lexer.l"
+#line 26 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return FOR; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 27 "lexer.l"
+#line 27 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return IN; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 28 "lexer.l"
+#line 28 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return RETURN; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 29 "lexer.l"
+#line 29 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return TRY; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 30 "lexer.l"
+#line 30 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return CATCH; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 31 "lexer.l"
+#line 31 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return THROW; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 32 "lexer.l"
+#line 32 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return TRUE_LIT; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 33 "lexer.l"
+#line 33 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return FALSE_LIT; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 34 "lexer.l"
+#line 34 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return NULL_LIT; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 36 "lexer.l"
+#line 36 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return ARROW; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 37 "lexer.l"
+#line 37 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return DOTDOT; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 38 "lexer.l"
+#line 38 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return EQ; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 39 "lexer.l"
+#line 39 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return NE; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 41 "lexer.l"
+#line 41 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); yylval.str_val = strdup(yytext); return IDENTIFIER; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 42 "lexer.l"
+#line 42 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); yylval.int_val = atoi(yytext); return INT_LITERAL; }
 	YY_BREAK
 case 28:
 /* rule 28 can match eol */
 YY_RULE_SETUP
-#line 43 "lexer.l"
+#line 43 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); yylval.str_val = strdup(yytext); return STRING_LITERAL; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 45 "lexer.l"
+#line 45 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); /* Skip white space */ }
 	YY_BREAK
 case 30:
 /* rule 30 can match eol */
 YY_RULE_SETUP
-#line 46 "lexer.l"
+#line 46 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { column = 1; /* Reset column on newlines */ }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 47 "lexer.l"
+#line 47 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 { count_column(); return *yytext; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 49 "lexer.l"
+#line 49 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 ECHO;
 	YY_BREAK
-#line 990 "lex.yy.c"
+#line 991 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lex.yy.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -2003,7 +2004,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 49 "lexer.l"
+#line 49 "/home/andrew/Documents/KernelScript_Plugin/kernel-script-language-server/lexer.l"
 
 
 void count_column(void) {
