@@ -5,13 +5,32 @@
   "version": "0.0.1",
   "publisher": "Andrew Mbugua",
   "icon": "media/logo.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndrewMbugua/KernelScript_Plugin"
+  },
+  "bugs":{
+    "url": "https://github.com/AndrewMbugua/KernelScript_Plugin/issues"
+  },
   "engines": {
     "vscode": "^1.120.0"
   },
   "categories": [
-    "Other"
+    "Programming Languages",
+    "Linters",
+    "Formatters"
   ],
-  "activationEvents": [],
+  "keywords": [
+    "KernelScript",
+    "kernel script",
+    "eBPF",
+    "XDP"
+  ],
+  "activationEvents": [
+    "onLanguage:KernelScript",
+    "onLanguage:kernelscript"
+  ],
   "main": "./out/extension.js",
 
   "contributes": {
