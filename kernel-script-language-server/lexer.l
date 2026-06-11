@@ -6,7 +6,7 @@
 
 %%
 
-"kprint"                  { return KPRINT; }
+"print"                   { return PRINT; }
 "printf"                  { return PRINTF; }
 [a-zA-Z_][a-zA-Z0-9_]* { return IDENTIFIER; }
 \"[^\"]*\"                { return STRING; }
