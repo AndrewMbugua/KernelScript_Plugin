@@ -14,7 +14,6 @@
 // To store the contents of the open documents, KEY=file URL, VALUE=file content
 std::unordered_map<string, string> documents;
 
-
 /*
  read_content_length(){}
  */
