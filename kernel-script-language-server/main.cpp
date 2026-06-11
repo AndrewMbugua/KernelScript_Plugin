@@ -31,7 +31,6 @@ int read_content_length() {
         if (line.empty()) {
             break;
         }
-        // Recheck this line
         if (line.rfind("Content-Length: ", 0) == 0) {
             length = std::stoi(line.substr(16));
         }
@@ -71,6 +70,26 @@ void send_diagnostics(string &uri, string &error_message, int line, int characte
 /// void validate_document(string &uri, const string &text){}
 void validate_document(string &uri, const string &text) {
     nlohmann::json diagnostics = nlohmann::json::array();
+
+    /* These are located in kernel_script_header.h
+    Reset parser state variables for each clean text evaluation
+    */
+    parse_error_msg = "";
+    parse_error_line = -1;
+    parse_error_col = -1;
+    yylineno = 1;
+
+    // Scan the memory string directly
+    YY_BUFFER_STATE buffer = yy_scan_string(text.c_str());
+    yyparse();
+    yy_delete_buffer(buffer);
+
+    // Detailed diagnostics if a grammar rule fails
+    if (!parse_error_msg.empty()) {
+
+    }
+
+
 
     std::istringstream stream(text);
     string line;
