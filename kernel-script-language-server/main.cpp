@@ -135,6 +135,74 @@ void validate_document(string &uri, const string &text) {
     send_response(notification.dump());
 }
 
+/// void handle_completion(const std::string& id, const std::string& uri, int line, int character) {}
+/*
+When a user types a trigger character, VS code sends a request containing the document URI & the cursor position
+At the moment, it looks at the context the user typed & returns a lookup table based on script structures(xdp_md,network & utils)
+ */
+void handle_completion(const std::string& id, const std::string& uri, int line, int character) {
+    json completion_items = json::array();
+
+    /// Retrieve the file contents from memory
+    string text = documents[uri];
+    std::istringstream stream(text);
+    string current_line;
+    int current_line_num = 0;
+
+    /// Extract the text of the line where the cursor is active
+    while (std::getline(stream, current_line)) {
+        if (current_line_num == line) {
+            break;
+        }
+        current_line_num++;
+    }
+
+    /// Naive context extractor: check what precedes the cursor
+    string text_before_cursor = "";
+    if (character <= (int)current_line.length()) {
+        text_before_cursor = current_line.substr(0, character);
+    } else {
+        text_before_cursor = current_line;
+    }
+
+    /// Match contexts based on the specific structures found in your scripts:
+
+    /// Context A: xdp_md pointer (e.g., "ctx->")
+    if (text_before_cursor.rfind("ctx->") != std::string::npos) {
+        completion_items.push_back({{"label", "data"}, {"kind", 5}, {"detail", "u32 (Packet start pointer)"}});
+        completion_items.push_back({{"label", "data_end"}, {"kind", 5}, {"detail", "u32 (Packet end pointer)"}});
+        completion_items.push_back({{"label", "ingress_ifindex"}, {"kind", 5}, {"detail", "u32 (Interface index)"}});
+        completion_items.push_back({{"label", "rx_queue_index"}, {"kind", 5}, {"detail", "u32 (Receive Queue)"}});
+    }
+    /// Context B: The imported "utils" module (e.g., "utils.")
+    else if (text_before_cursor.rfind("utils.") != std::string::npos) {
+        completion_items.push_back({{"label", "validate_config"}, {"kind", 3}, {"detail", "fn() -> bool"}});
+        completion_items.push_back({{"label", "get_status"}, {"kind", 3}, {"detail", "fn() -> i32"}});
+    }
+    /// Context C: Config block global values (e.g., "network.")
+    else if (text_before_cursor.rfind("network.") != std::string::npos) {
+        completion_items.push_back({{"label", "enable_filtering"}, {"kind", 6}, {"detail", "bool"}});
+        completion_items.push_back({{"label", "packet_count"}, {"kind", 6}, {"detail", "u32"}});
+        completion_items.push_back({{"label", "status_code"}, {"kind", 6}, {"detail", "u32"}});
+    }
+    /// Context D: Default fallbacks (global keywords) if they just hit Ctrl+Space out in the open
+    else {
+        completion_items.push_back({{"label", "config"}, {"kind", 14}, {"detail", "Keyword"}});
+        completion_items.push_back({{"label", "struct"}, {"kind", 14}, {"detail", "Keyword"}});
+        completion_items.push_back({{"label", "pin var"}, {"kind", 14}, {"detail", "Keyword"}});
+        completion_items.push_back({{"label", "import"}, {"kind", 14}, {"detail", "Keyword"}});
+    }
+
+    /// Unlike diagnostics (which are notifications), completions are REQUESTS.
+    /// We MUST include the matching original request ID so VS Code knows this answers its question.
+    json response = {
+        {"jsonrpc", "2.0"},
+        {"id", id},
+        {"result", completion_items}
+    };
+    send_response(response.dump());
+}
+
 
 int main() {
 
@@ -157,15 +225,19 @@ int main() {
         try {
            nlohmann::json msg = nlohmann::json::parse(body);
 
-            /// Handle initialization
+            /// Handle initialization,autocompeltion advertisment
             if (msg["method"] == "initialize") {
                 json response = {
                     {"jsonrpc", "2.0"},
                     {"id", msg["id"]},
                     {"result", {
-                    {"capabilities", {
-                    "textDocumentSync", 1},
-                    }}
+                        {"capabilities", {
+                            "textDocumentSync", 1},
+                            {"completionProvider", {
+                               {"resolveProvider", false},
+                            {"triggerCharacters", {".", "->"}}
+                            }}
+                        }}
                     }
                 };
                 send_response(response.dump());
