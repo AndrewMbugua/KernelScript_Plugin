@@ -86,10 +86,19 @@ void validate_document(string &uri, const string &text) {
 
     // Detailed diagnostics if a grammar rule fails
     if (!parse_error_msg.empty()) {
+        int start_char = (parse_error_col > 0) ? parse_error_col - 1 : 0;
 
+        diagnostics.push_back({
+            {"range", {
+                {"start", {{"line", parse_error_line}, {"character", start_char}}},
+                // Highlight a small window starting at the exact error match column
+                {"end", {{"line", parse_error_line}, {"character", start_char + 3}}}
+            }},
+            {"severity", 1}, // 1 = Critical Error
+            {"message", parse_error_msg},
+            {"source", "KernelScript Compiler"}
+        });
     }
-
-
 
     std::istringstream stream(text);
     string line;
@@ -123,9 +132,7 @@ void validate_document(string &uri, const string &text) {
                 {"diagnostics", diagnostics}
         }}
     };
-
     send_response(notification.dump());
-
 }
 
 
@@ -133,6 +140,9 @@ int main() {
 
     // Prevents C++ from syncing with C standard streams for raw speed
     std::ios_base::sync_with_stdio(false);
+
+    // unties std::cin from std::cout to improve I/O performance
+    std::cin.tie(nullptr);
 
 
     while (true) {
