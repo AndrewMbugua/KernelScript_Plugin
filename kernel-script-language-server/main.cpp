@@ -107,7 +107,7 @@ void validate_document(string &uri, const string &text) {
     /// Simple parser for "print" keyword
     while (std::getline(stream, line)) {
         // Example rule: Kernel Script doesn't have kprint but has print()
-        size_t pos = line.find("print");
+        size_t pos = line.find("kprint");
         if (pos != string::npos) {
             diagnostics.push_back({
                   {"range", {
@@ -116,7 +116,7 @@ void validate_document(string &uri, const string &text) {
                       {"end", {{"line", line_num}, {"character", pos + 6}}}
                   }},
                   {"severity", 1}, // 1 = Error, 2 = Warning, 3 = Info
-                  {"message", "Security Error: Use 'kprint' instead of 'printf' in kernel space."},
+                  {"message", "Security Error: Use 'print' instead of 'kprint' or 'printf'."},
                   {"source", "ks-compiler"}
               });
         }
@@ -195,7 +195,7 @@ void handle_completion(const std::string& id, const std::string& uri, int line, 
 
     /// Unlike diagnostics (which are notifications), completions are REQUESTS.
     /// We MUST include the matching original request ID so VS Code knows this answers its question.
-    json response = {
+    nlohmann::json response = {
         {"jsonrpc", "2.0"},
         {"id", id},
         {"result", completion_items}
@@ -227,20 +227,27 @@ int main() {
 
             /// Handle initialization,autocompeltion advertisment
             if (msg["method"] == "initialize") {
-                json response = {
-                    {"jsonrpc", "2.0"},
-                    {"id", msg["id"]},
-                    {"result", {
-                        {"capabilities", {
-                            "textDocumentSync", 1},
-                            {"completionProvider", {
-                               {"resolveProvider", false},
-                            {"triggerCharacters", {".", "->"}}
-                            }}
-                        }}
-                    }
-                };
+                // Explicitly construct objects to prevent C++ brace-init array bugs
+                json response = json::object();
+                response["jsonrpc"] = "2.0";
+                response["id"] = msg["id"];
+
+                json capabilities = json::object();
+                capabilities["textDocumentSync"] = 1; // Full sync
+
+                json completionProvider = json::object();
+                completionProvider["resolveProvider"] = false;
+                // Force explicit array type allocation
+                completionProvider["triggerCharacters"] = json::array({".", "->"});
+
+                capabilities["completionProvider"] = completionProvider;
+
+                json result = json::object();
+                result["capabilities"] = capabilities;
+                response["result"] = result;
+
                 send_response(response.dump());
+
             }
 
             /// Handle opened file
