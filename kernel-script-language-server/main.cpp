@@ -266,10 +266,20 @@ int main() {
 
             }
 
+            /// Handles autocompletion
+            else if (msg["method"] == "textDocument/completion") {
+                string id = msg["id"]; /// Capture request ID
+                string uri = msg["params"]["textDocument"]["uri"];
+                int line = msg["params"]["position"]["line"];
+                int character = msg["params"]["position"]["character"];
+
+                handle_completion(id, uri, line, character);
+            }
+
             /// Handle file closed
             else if (msg["method"] == "textDocument/didClose") {
                 string uri = msg["params"]["textDocument"]["uri"];
-                documents.erase(uri); // free up memory
+                documents.erase(uri); /// free up memory
             }
 
         } catch (exception &e) {
