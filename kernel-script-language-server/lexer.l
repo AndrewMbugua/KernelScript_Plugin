@@ -2,7 +2,7 @@
 
 %{
 #include <string.h>
-#include "parser.tab.h"
+#include "parser.tab.hpp"
 
 void count_column(void);
 int column = 1;

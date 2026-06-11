@@ -1,7 +1,7 @@
 %{
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <string>
 
 extern int yylineno;
 extern int column;
@@ -31,6 +31,10 @@ void yyerror(const char *s) {
 %token IMPORT FROM INCLUDE CONFIG STRUCT ENUM FN VAR PIN IF ELSE FOR IN RETURN TRY CATCH THROW
 %token TRUE_LIT FALSE_LIT NULL_LIT
 %token ARROW DOTDOT EQ NE
+
+%nonassoc LOWER_THAN_ELSE
+%nonassoc ELSE
+
 
 /* Operator Precedence Rules */
 %right '='
@@ -190,7 +194,7 @@ variable_declaration_statement:
     ;
 
 conditional_statement:
-    IF '(' conditional_condition ')' statement
+    IF '(' conditional_condition ')' statement %prec LOWER_THAN_ELSE
     | IF '(' conditional_condition ')' statement ELSE statement
     ;
 
