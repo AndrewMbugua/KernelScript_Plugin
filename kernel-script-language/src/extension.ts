@@ -18,14 +18,18 @@ let client: LanguageClient;
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
-
+/*
 const serverExecutable = path.resolve(
 	context.extensionPath,
 	'..',
 	'kernel-script-language-server',
 	'kernel_script_lsp'
 );
+*/
 
+const serverExecutable = path.resolve(
+context.asAbsolutePath('bin/kernel_script_lsp')
+);
 
 // Location for the kernel script language server
 let serverOptions: ServerOptions = {
