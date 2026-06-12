@@ -3,7 +3,7 @@
   "displayName": "Kernel Script Language",
   "description": "Language support for the domain specific language - kernel script that unifies eBPF,userspace & kernelspace development in a single codebase.",
   "version": "0.0.1",
-  "publisher": "Andrew Mbugua",
+  "publisher": "AndrewMbugua",
   "icon": "media/logo.png",
   "license": "MIT",
   "repository": {
