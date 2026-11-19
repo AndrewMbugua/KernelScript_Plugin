@@ -1,6 +1,6 @@
 {
-  "name": "kernel-script-language",
-  "displayName": "Kernel Script Language",
+  "name": "Kernel-Script",
+  "displayName": "KernelScript Language",
   "description": "Language support for the domain specific language - kernel script that unifies eBPF,userspace & kernelspace development in a single codebase.",
   "version": "0.0.1",
   "publisher": "AndrewMbugua",
@@ -62,7 +62,7 @@
     "commands": [
       {
         "command": "kernel-script-language.helloWorld",
-        "title": "Hello World"
+        "title": "Test Text"
       }
     ]
   },
